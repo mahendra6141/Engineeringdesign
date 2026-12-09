@@ -1,0 +1,1503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric Wire Rope Hoist Design</title>
+<link rel="stylesheet" href="hoist.css">
+<link rel="stylesheet" href="../index.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <header class="app-header">
+        <div>
+            <h1>Electric Wire Rope Hoist Design</h1>
+            <p>IS : 3938 - 1983 | Specification for Electric Wire Rope Hoist</p>
+        </div>
+        <div class="header-tag">HOIST DESIGN</div>
+    </header>
+	
+<div class="app-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-title">
+            HOIST DESIGN
+            <small>Design Modules</small>
+        </div>
+
+        <button class="nav-btn active" onclick="showTab('hoist', this)">
+            01. Hoist Power
+        </button>
+
+        <button class="nav-btn" onclick="showTab('ct', this)">
+            02. Cross Travel (CT)
+        </button>
+		
+		<button class="nav-btn" onclick="showTab('brake', this)">
+            03. Brake
+        </button>
+
+        <button class="nav-btn" onclick="showTab('rope', this)">
+            04. Wire Rope
+        </button>
+
+        <button class="nav-btn" onclick="showTab('sheave_dia', this)">
+            05. Rope Drum & Sheave Dia
+        </button>
+
+        <button class="nav-btn" onclick="showTab('drum_length', this)">
+            06. Rope Drum Length
+        </button>
+		
+		<button class="nav-btn" onclick="showTab('ct_wheel', this)">
+            07. CT Wheel Calculation
+        </button>
+
+        <button class="nav-btn" onclick="showTab('gearbox', this)">
+            08. Gearbox
+        </button>
+
+        <button class="nav-btn" onclick="showTab('coupling', this)">
+            09. Coupling
+        </button>
+        <button class="nav-btn" onclick="showTab('report', this)">
+            10. Design Report
+        </button>
+		
+
+    </aside>
+
+ <main class="main-content">
+
+
+
+
+	
+	<!-- HOIST POWER TAB -->
+<div class="tab-page active" id="tab-hoist">
+
+        <!-- ================= INPUT ================= -->
+
+        <section class="section-card">
+
+            <div class="section-heading">
+                <h2>01. Hoisting Power Calculation</h2>
+                <span>Main Hoist (HT)</span>
+            </div>
+
+            <div class="sub-heading">Input Parameters</div>
+
+            <div class="input-grid">
+
+                <div class="input-group">
+                    <label>Rated Capacity (C)</label>
+                    <div class="input-unit">
+                        <input type="number" id="C" value="2" step="any" data-sync="C">
+                        <span>Tons</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Bottom Block Weight (W1)</label>
+                    <div class="input-unit">
+                        <input type="number" id="W1" value="0.06" step="any">
+                        <span>Tons</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Hoisting Speed (V)</label>
+                    <div class="input-unit">
+                        <input type="number" id="V" 
+						data-sync="V"
+						value="4" step="any">
+                        <span>m/min</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>No. of Gearbox Stages (n)</label>
+                    <div class="input-unit">
+                        <input type="number" id="n" value="3" min="0" step="1">
+                        <span>Nos.</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>No. of Rotating Sheaves (m)</label>
+                    <div class="input-unit">
+                        <input type="number" id="m" value="1" min="0" step="1">
+                        <span>Nos.</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Service Factor (K)</label>
+                    <div class="input-unit">
+                        <input type="number" id="K" value="1.00" readonly>
+                        <span>-</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+    <label>Service Class</label>
+    <div class="input-unit">
+        <select id="serviceClass" onchange="applyServiceClass()">
+            <option value="1" selected>Class I</option>
+            <option value="2">Class II</option>
+            <option value="3">Class III</option>
+            <option value="4">Class IV</option>
+        </select>
+    </div>
+</div>
+
+
+
+                <div class="input-group">
+                    <label>Temperature Derating Factor (Camb)</label>
+                    <div class="input-unit">
+                        <input type="number" id="Camb" value="0.88" step="any">
+                        <span>-</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Motor Power Margin Factor (Fd)</label>
+                    <div class="input-unit">
+                        <input type="number" id="Fd" value="1.00" step="0.1">
+                        <span>-</span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="calculate-area">
+                <button class="calculate-btn" onclick="calcHoistPower()">
+                    CALCULATE
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- ================= RESULT ================= -->
+
+        <section class="section-card result-card" id="resultSection">
+
+            <div class="section-heading">
+                <h2>Hoisting Mechanism Design Calculations</h2>
+                <span>Calculation Sheet</span>
+            </div>
+
+            <div id="resultContent">
+
+                <div class="empty-result">
+                    <div class="empty-icon">∑</div>
+                    <p>Enter input parameters and click Calculate.</p>
+                    <span>Calculation results will appear here.</span>
+                </div>
+
+            </div>
+
+        </section>
+		
+	</div>	
+
+
+
+
+
+
+
+
+
+	
+	<!-- CROSS TRAVEL TAB -->
+<div class="tab-page" id="tab-ct">
+<!-- ============================================== -->
+<!--          CROSS TRAVEL POWER INPUT              -->
+<!-- ============================================== -->
+
+<section class="section-card">
+
+    <div class="section-heading">
+        <h2>02. Cross Travel Power Calculation</h2>
+        <span>Cross Travel (CT)</span>
+    </div>
+
+    <div class="sub-heading">Input Parameters</div>
+
+    <div class="input-grid">
+
+        <div class="input-group">
+            <label>Rated Capacity (C)</label>
+            <div class="input-unit">
+                <input type="number" id="CT_C" 
+				readonly data-sync="C">
+                <span>Tons</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Trolley Weight (W2)</label>
+            <div class="input-unit">
+                <input type="number" id="W2" value="0.7" step="any">
+                <span>Tons</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Travel Speed (V)</label>
+            <div class="input-unit">
+                <input type="number" id="CT_V" 
+				data-sync="CT_V"
+				value="10" step="any">
+                <span>m/min</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Service Factor (S)</label>
+            <div class="input-unit">
+                <input type="number" id="CT_S" value="1.3" step="any">
+                <span>-</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>No. of Gearbox Stages (n)</label>
+            <div class="input-unit">
+                <input type="number" id="CT_n" value="3" min="0" step="1">
+                <span>Nos.</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>No. of Rotating Sheaves (m)</label>
+            <div class="input-unit">
+                <input type="number" id="CT_m" value="0" min="0" step="1">
+                <span>Nos.</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Motor Torque Factor (Tq)</label>
+            <div class="input-unit">
+                <input type="number" id="CT_Tq" value="1.5" step="any">
+                <span>-</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Friction Factor (f)</label>
+            <div class="input-unit">
+                <input type="number" id="CT_f" value="8" step="any">
+                <span>kgf/t</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Linear Acceleration (a)</label>
+            <div class="input-unit">
+                <input type="number" id="CT_a" value="9" step="any">
+                <span>cm/s²</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Multiplication Factor (MF)</label>
+            <div class="input-unit">
+                <input type="number" id="CT_MF" value="1.0" step="any">
+                <span>-</span>
+            </div>
+        </div>
+
+        
+
+        <div class="input-group">
+            <label>Duty / Service Factor (Fd)</label>
+            <div class="input-unit">
+                <input type="number" id="CT_Fd" value="1.5" step="any">
+                <span>-</span>
+            </div>
+        </div>
+
+        
+
+        <div class="input-group">
+            <label>Temperature Derating Factor (Famb)</label>
+            <div class="input-unit">
+                <input type="number" id="CT_Famb" value="0.95" step="any">
+                <span>-</span>
+            </div>
+        </div>
+
+    </div>
+
+    
+
+    <div class="calculate-area">
+        <button class="calculate-btn" onclick="calcCTPower()">
+            CALCULATE
+        </button>
+    </div>
+
+</section>
+
+
+<!-- ============================================== -->
+<!--          CROSS TRAVEL RESULTS                  -->
+<!-- ============================================== -->
+
+<section class="section-card result-card">
+
+    <div class="section-heading">
+        <h2>Cross Travel Design Calculations</h2>
+        <span>Calculation Sheet</span>
+    </div>
+
+    <div id="ctResultContent">
+
+        <div class="empty-result">
+            <div class="empty-icon">∑</div>
+            <p>Enter CT parameters and click Calculate.</p>
+            <span>Cross Travel calculation results will appear here.</span>
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+
+
+
+
+
+<!-- ============================================== -->
+<!--                  BRAKE TAB                     -->
+<!-- ============================================== -->
+
+<div class="tab-page" id="tab-brake">
+
+    <!-- ========================================== -->
+    <!--          COMMON BRAKE INPUT SECTION        -->
+    <!-- ========================================== -->
+
+    <section class="section-card">
+
+        <div class="section-heading">
+            <h2>04. Brake Torque Calculation</h2>
+            <span>Brake Inputs</span>
+        </div>
+
+        <div class="input-grid">
+
+            <!-- HOISTING BRAKE -->
+
+            <div class="section-card">
+
+                <div class="sub-heading">
+                    Hoisting Brake
+                </div>
+
+                <div class="input-group">
+                    <label>H.T. Mechanical Power (Pmech)</label>
+                    <div class="input-unit">
+                        <input type="number"
+                               id="HT_Brake_Pmech"
+                               value="1.54"
+                               readonly>
+                        <span>kW</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Safety Factor (S)</label>
+                    <div class="input-unit">
+                        <input type="number"
+                               id="HT_Brake_S"
+                               value="1.5"
+                               step="any">
+                        <span>-</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Hoisting Motor RPM</label>
+                    <div class="input-unit">
+                        <input type="number"
+                               id="HT_Brake_RPM"
+							   data-sync="HT_MOTOR_RPM"
+                               value="1440"
+                               step="any">
+                        <span>RPM</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- CROSS TRAVEL BRAKE -->
+
+            <div class="section-card">
+
+                <div class="sub-heading">
+                    Cross Travel Brake
+                </div>
+
+                <div class="input-group">
+                    <label>C.T. Mechanical Power (Pmech)</label>
+                    <div class="input-unit">
+                        <input type="number"
+                               id="CT_Brake_Pmech"
+                               value="0.07"
+                               readonly>
+                        <span>kW</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Safety Factor (S)</label>
+                    <div class="input-unit">
+                        <input type="number"
+                               id="CT_Brake_S"
+                               value="2"
+                               step="any">
+                        <span>-</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Cross Travel Motor RPM</label>
+                    <div class="input-unit">
+                        <input type="number"
+                               id="CT_Brake_RPM"
+							   data-sync="CT_MOTOR_RPM"
+                               value="1440"
+                               step="any">
+                        <span>RPM</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SINGLE CALCULATE BUTTON -->
+
+        <div class="calculate-area">
+
+            <button class="calculate-btn"
+                    onclick="calcBrakeTorque()">
+                CALCULATE BRAKE TORQUE
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================== -->
+    <!--          BRAKE RESULTS SECTION             -->
+    <!-- ========================================== -->
+
+    <section class="section-card result-card">
+
+        <div class="section-heading">
+            <h2>Brake Design Calculations</h2>
+            <span>Calculation Sheet</span>
+        </div>
+
+        <div class="brake-result-grid">
+
+            <!-- HOISTING RESULT -->
+
+            <div class="brake-result-panel">
+
+                <div class="sub-heading">
+                    Hoisting Brake Design Calculations
+                </div>
+
+                <div id="HT_Brake_Result">
+
+                    <div class="empty-result">
+                        <div class="empty-icon">∑</div>
+                        <p>Click Calculate to generate results.</p>
+                        <span>Hoisting Brake results will appear here.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CROSS TRAVEL RESULT -->
+
+            <div class="brake-result-panel">
+
+                <div class="sub-heading">
+                    Cross Travel Brake Design Calculations
+                </div>
+
+                <div id="CT_Brake_Result">
+
+                    <div class="empty-result">
+                        <div class="empty-icon">∑</div>
+                        <p>Click Calculate to generate results.</p>
+                        <span>Cross Travel Brake results will appear here.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+
+
+
+
+<!-- ============================================== -->
+<!--              WIRE ROPE TAB                    -->
+<!-- ============================================== -->
+
+<div class="tab-page" id="tab-rope">
+
+
+<!-- ============================================== -->
+<!--          WIRE ROPE INPUT                       -->
+<!-- ============================================== -->
+
+<section class="section-card">
+
+    <div class="section-heading">
+        <h2>08. Wire Rope Diameter Selection</h2>
+        <span>Hoisting Wire Rope</span>
+    </div>
+
+    <div class="sub-heading">Input Parameters</div>
+	    
+		
+<div class="input-grid">
+
+    <div class="input-group">
+        <label>Mass of Load (M)</label>
+        <div class="input-unit">
+            <input type="number" id="Rope_M"
+                   value="2.06" readonly>
+            <span>t</span>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Class of Hoist</label>
+        <select id="Rope_Class" onchange="updateWireRopeFOS()">
+            <option value="4.5" selected>Class I</option>
+            <option value="5">Class II</option>
+            <option value="5">Class III</option>
+            <option value="6">Class IV</option>
+            <option value="8">Hot Metal Handling</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>Number of Falls (N)</label>
+        <div class="input-unit">
+            <input type="number" id="Rope_N"
+			        data-sync="Rope_N"
+                   value="4" min="1" step="1">
+            <span>Nos.</span>
+        </div>
+    </div>
+	
+	
+<!-- Rope Core Type -->
+
+<div class="input-group">
+    <label>Rope Core Type</label>
+    <select id="Rope_Core">
+        <option value="FC">Fiber Core (FC)</option>
+        <option value="SC" selected>Steel Core (SC)</option>
+    </select>
+</div>
+
+<!-- Rope Grade -->
+
+<div class="input-group">
+    <label>Rope Grade</label>
+    <select id="Rope_Grade">
+        <option value="1570">1570 N/mm²</option>
+        <option value="1770" selected>1770 N/mm²</option>
+        <option value="1960">1960 N/mm²</option>
+    </select>
+</div>
+
+
+
+
+</div>
+
+<!-- FACTOR OF SAFETY CONTROL -->
+
+<div class="rope-fos-panel">
+
+    <div class="rope-fos-header">
+        <div>
+            <label for="Rope_S">Factor of Safety (FOS)</label>
+            <span class="rope-fos-subtitle">
+                As per selected hoist class
+            </span>
+        </div>
+
+        <span class="rope-auto-badge" id="Rope_FOS_Mode">
+            AUTO SELECTED
+        </span>
+    </div>
+
+    <div class="rope-fos-control">
+
+        <div class="input-unit">
+            <input type="number"
+                   id="Rope_S"
+                   value="4.5"
+                   min="0.1"
+                   step="0.1"
+                   oninput="setWireRopeFOSMode()">
+            <span>FOS</span>
+        </div>
+
+        <span class="rope-fos-hint">
+            Editable – Manufacturer's design value can be entered
+        </span>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+    <div class="calculate-area">
+        <button class="calculate-btn" onclick="calcWireRope()">
+            CALCULATE
+        </button>
+    </div>
+
+</section>
+
+
+<!-- ============================================== -->
+<!--          WIRE ROPE RESULTS                     -->
+<!-- ============================================== -->
+
+<section class="section-card result-card">
+
+    <div class="section-heading">
+        <h2>Wire Rope Design Calculations</h2>
+        <span>Calculation Sheet</span>
+    </div>
+
+    <div id="Rope_Result">
+
+        <div class="empty-result">
+            <div class="empty-icon">∑</div>
+            <p>Enter rope parameters and click Calculate.</p>
+            <span>Wire Rope calculation results will appear here.</span>
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+
+
+<!-- ============================================== -->
+<!--       ROPE DRUM & SHEAVE DIA TAB               -->
+<!-- ============================================== -->
+
+<div class="tab-page" id="tab-sheave_dia">
+
+    <!-- ROPE DRUM DIAMETER -->
+
+    <section class="section-card">
+
+        <div class="section-heading">
+            <h2>05. Rope Drum & Sheave Diameter</h2>
+            <span>Diameter Selection</span>
+        </div>
+
+        <div class="sub-heading">Input Parameters</div>
+
+        <div class="input-grid">
+
+            
+<div class="input-group">
+    <label>Selected Wire Rope Diameter (d)</label>
+    <div class="input-unit">
+        <input type="number"
+               id="Dr"
+               value=""
+               readonly>
+        <span>mm</span>
+    </div>
+</div>
+
+
+        </div>
+
+        <div class="calculate-area">
+            <button class="calculate-btn" onclick="calcRopeSheave()">
+                CALCULATE
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- ROPE DRUM & SHEAVE RESULTS -->
+
+    <section class="section-card result-card">
+
+        <div class="section-heading">
+            <h2>Rope Drum & Sheave Calculations</h2>
+            <span>Calculation Sheet</span>
+        </div>
+
+        <div id="RopeSheave_Result">
+
+            <div class="empty-result">
+                <div class="empty-icon">∑</div>
+                <p>Enter rope diameter and click Calculate.</p>
+                <span>Rope drum and sheave results will appear here.</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+
+
+
+<!-- ============================================== -->
+<!--          ROPE DRUM LENGTH TAB                  -->
+<!-- ============================================== -->
+
+<div class="tab-page" id="tab-drum_length">
+
+    <!-- ROPE DRUM LENGTH INPUT -->
+
+    <section class="section-card">
+
+        <div class="section-heading">
+            <h2>06. Rope Drum Length Selection</h2>
+            <span>Drum Length Calculation</span>
+        </div>
+
+        <div class="sub-heading">Input Parameters</div>
+
+        <div class="input-grid">
+
+            <div class="input-group">
+                <label>Height of Lift (H)</label>
+                <div class="input-unit">
+                    <input type="number" id="Drum_H" value="4.50" min="0" step="any">
+                    <span>m</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Number of Falls (N)</label>
+                <div class="input-unit">
+                    <input type="number" id="Drum_N" 
+					data-sync="Rope_N"
+					readonly>
+                    <span>Nos.</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>P.C.D. of Drum (D)</label>
+                <div class="input-unit">
+                    <input type="number" id="Drum_D" value="273" min="0" step="any">
+                    <span>mm</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Pitch of Drum (p)</label>
+                <div class="input-unit">
+                    <input type="number" id="Drum_P" value="10" min="0" step="any">
+                    <span>mm</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>No. of Spare Grooves on Each Side (G)</label>
+                <div class="input-unit">
+                    <input type="number" id="Drum_G" value="12" min="0" step="1">
+                    <span>Nos.</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Un-Grooved Length at Centre (ULC)</label>
+                <div class="input-unit">
+                    <input type="number" id="Drum_ULC" value="110" min="0" step="any">
+                    <span>mm</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Un-Grooved Length at Ends (ULE)</label>
+                <div class="input-unit">
+                    <input type="number" id="Drum_ULE" value="50" min="0" step="any">
+                    <span>mm</span>
+                </div>
+            </div>
+
+        </div>
+        <div class="calculate-area">
+            <button class="calculate-btn" onclick="calcDrumLength()">
+                CALCULATE
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- ROPE DRUM LENGTH RESULTS -->
+
+    <section class="section-card result-card">
+
+        <div class="section-heading">
+            <h2>Rope Drum Length Calculations</h2>
+            <span>Calculation Sheet</span>
+        </div>
+
+        <div id="DrumLength_Result">
+
+            <div class="empty-result">
+                <div class="empty-icon">∑</div>
+                <p>Enter drum parameters and click Calculate.</p>
+                <span>Rope drum length calculation results will appear here.</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+
+
+
+
+
+<!-- ============================================== -->
+<!--             GEARBOX SELECTION TAB              -->
+<!-- ============================================== -->
+
+<div class="tab-page" id="tab-gearbox">
+
+    <!-- ========================================== -->
+    <!--          GEARBOX INPUT SECTION             -->
+    <!-- ========================================== -->
+
+    <section class="section-card">
+
+        <div class="section-heading">
+            <h2>08. Gearbox Selection</h2>
+            <span>HT & CT Gearbox Inputs</span>
+        </div>
+
+        <div class="gearbox-input-grid">
+
+            <!-- ================================== -->
+            <!--          HT INPUT                  -->
+            <!-- ================================== -->
+
+            <div class="gearbox-input-panel">
+
+                <div class="sub-heading">
+                    Hoisting (HT) Gearbox
+                </div>
+
+                <div class="input-group">
+                    <label>Pitch Circle Diameter of Drum (PCD)</label>
+                    <div class="input-unit">
+                        <input type="number" id="GB_HT_PCD"
+                               value="273" min="0" step="any">
+                        <span>mm</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Hoisting Motor RPM</label>
+                    <div class="input-unit">
+                        <input type="number" id="GB_HT_RPM"
+						    data-sync="HT_MOTOR_RPM"
+                               value="" readonly>
+                        <span>r/min</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Hoisting Speed</label>
+                    <div class="input-unit">
+                        <input type="number" id="GB_HT_V"
+						        data-sync="V"
+                               readonly>
+                        <span>m/min</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Number of Falls (N)</label>
+                    <div class="input-unit">
+                        <input type="number" id="GB_HT_N"
+                               value="4" min="1" step="1">
+                        <span>Nos.</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Motor Rating</label>
+                    <div class="input-unit">
+                        <input type="number" id="GB_HT_MotorKW"
+                               value="" readonly>
+                        <span>kW</span>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+            <!-- ================================== -->
+            <!--          CT INPUT                  -->
+            <!-- ================================== -->
+
+            <div class="gearbox-input-panel">
+
+                <div class="sub-heading">
+                    Cross Travel (CT) Gearbox
+                </div>
+
+                <div class="input-group">
+                    <label>CT Wheel Diameter</label>
+                    <div class="input-unit">
+                        <input type="number" id="GB_CT_D"
+                               value="100" min="0" step="any">
+                        <span>mm</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>CT Motor RPM</label>
+                    <div class="input-unit">
+                        <input type="number" id="GB_CT_RPM"
+						     data-sync="CT_MOTOR_RPM"
+                               value="" readonly>
+                        <span>r/min</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>CT Speed</label>
+                    <div class="input-unit">
+                        <input type="number" id="GB_CT_V"
+						       data-sync="CT_V"
+                               readonly>
+                        <span>m/min</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Open Reduction (if any)</label>
+                    <div class="input-unit">
+                        <input type="number" id="GB_CT_Open"
+                               value="3" min="1" step="any">
+                        <span>i</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>CT Motor Rating</label>
+                    <div class="input-unit">
+                        <input type="number" id="GB_CT_MotorKW"
+                               value="" readonly>
+                        <span>kW</span>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+
+        <!-- SINGLE CALCULATE BUTTON -->
+
+        <div class="calculate-area">
+
+            <button class="calculate-btn"
+                    onclick="calcGearbox()">
+                CALCULATE GEARBOX
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================== -->
+    <!--          GEARBOX RESULTS SECTION            -->
+    <!-- ========================================== -->
+
+    <section class="section-card result-card">
+
+        <div class="section-heading">
+            <h2>Gearbox Design Calculations</h2>
+            <span>Calculation Sheet</span>
+        </div>
+
+        <div class="gearbox-result-grid">
+
+            <!-- ================================== -->
+            <!--          HT RESULTS                -->
+            <!-- ================================== -->
+
+            <div class="gearbox-result-panel">
+
+                <div class="sub-heading">
+                    Hoisting (HT) Gearbox Calculations
+                </div>
+
+                <div id="HT_Gearbox_Result">
+
+                    <div class="empty-result">
+                        <div class="empty-icon">∑</div>
+                        <p>Click Calculate to generate results.</p>
+                        <span>HT Gearbox results will appear here.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================== -->
+            <!--          CT RESULTS                -->
+            <!-- ================================== -->
+
+            <div class="gearbox-result-panel">
+
+                <div class="sub-heading">
+                    Cross Travel (CT) Gearbox Calculations
+                </div>
+
+                <div id="CT_Gearbox_Result">
+
+                    <div class="empty-result">
+                        <div class="empty-icon">∑</div>
+                        <p>Click Calculate to generate results.</p>
+                        <span>CT Gearbox results will appear here.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ============================================== -->
+<!--             COUPLING CALCULATION               -->
+<!-- ============================================== -->
+
+<div class="tab-page" id="tab-coupling">
+
+    <!-- ========================================== -->
+    <!--                INPUT SECTION               -->
+    <!-- ========================================== -->
+
+    <section class="section-card">
+
+        <div class="section-heading">
+            <h2>09. Coupling Torque Calculation</h2>
+            <span>HT & CT Coupling</span>
+        </div>
+
+
+        <div class="coupling-input-grid">
+
+            <!-- ================================== -->
+            <!--             HT - HS                -->
+            <!-- ================================== -->
+
+            <div class="coupling-input-panel">
+
+                <div class="coupling-panel-heading">
+                    <h3>HT – HS Coupling</h3>
+                    <span>Motor & Gearbox</span>
+                </div>
+
+                <div class="input-note">
+                    High Speed Coupling
+                </div>
+
+                <div class="input-grid">
+
+                    <div class="input-group">
+                        <label>Hoist Motor Rating (P)</label>
+                        <div class="input-unit">
+                            <input type="number" id="CPL_HS_P"
+                                   value="4" min="0" step="any">
+                            <span>kW</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Motor RPM (N)</label>
+                        <div class="input-unit">
+                            <input type="number" id="CPL_HS_RPM"
+                                   value="1500" min="0" step="any">
+                            <span>r/min</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Safety Factor (k)</label>
+                        <div class="input-unit">
+                            <input type="number" id="CPL_HS_K"
+                                   value="1.25" min="0" step="any">
+                            <span>-</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================== -->
+            <!--             HT - LS                -->
+            <!-- ================================== -->
+
+            <div class="coupling-input-panel">
+
+                <div class="coupling-panel-heading">
+                    <h3>HT – LS Coupling</h3>
+                    <span>Gearbox & Rope Drum</span>
+                </div>
+
+                <div class="input-note">
+                    Low Speed Coupling
+                </div>
+
+                <div class="input-grid">
+
+                    <div class="input-group">
+                        <label>Hoist Motor Rating (P)</label>
+                        <div class="input-unit">
+                            <input type="number" id="CPL_LS_P"
+                                   value="4" min="0" step="any">
+                            <span>kW</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Rope Drum RPM (N)</label>
+                        <div class="input-unit">
+                            <input type="number" id="CPL_LS_RPM"
+                                   value="9.62" min="0" step="any">
+                            <span>r/min</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Safety Factor (k)</label>
+                        <div class="input-unit">
+                            <input type="number" id="CPL_LS_K"
+                                   value="1.25" min="0" step="any">
+                            <span>-</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================== -->
+            <!--               CT                   -->
+            <!-- ================================== -->
+
+            <div class="coupling-input-panel coupling-ct-panel">
+
+                <div class="coupling-panel-heading">
+                    <h3>CT Coupling</h3>
+                    <span>Motor & Gearbox</span>
+                </div>
+
+                <div class="input-note">
+                    Cross Travel – High Speed Coupling
+                </div>
+
+                <div class="input-grid">
+
+                    <div class="input-group">
+                        <label>CT Motor Rating (P)</label>
+                        <div class="input-unit">
+                            <input type="number" id="CPL_CT_P"
+                                   value="1" min="0" step="any">
+                            <span>kW</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Motor RPM (N)</label>
+                        <div class="input-unit">
+                            <input type="number" id="CPL_CT_RPM"
+                                   value="1440" min="0" step="any">
+                            <span>r/min</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Safety Factor (k)</label>
+                        <div class="input-unit">
+                            <input type="number" id="CPL_CT_K"
+                                   value="1.25" min="0" step="any">
+                            <span>-</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CALCULATE BUTTON -->
+
+        <div class="calculate-area">
+
+            <button class="calculate-btn" onclick="calcCoupling()">
+                CALCULATE
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================== -->
+    <!--                RESULT SECTION              -->
+    <!-- ========================================== -->
+
+    <section class="section-card result-card">
+
+        <div class="section-heading">
+            <h2>Coupling Design Calculations</h2>
+            <span>Calculation Sheet</span>
+        </div>
+
+
+        <!-- HT RESULT -->
+
+        <div class="coupling-result-panel">
+
+            <div class="coupling-result-heading">
+                <h3>Hoisting (HT) Coupling Results</h3>
+                <span>HS & LS Coupling</span>
+            </div>
+
+            <div id="HT_Coupling_Result">
+
+                <div class="empty-result">
+                    <div class="empty-icon">∑</div>
+                    <p>HT results will appear here.</p>
+                    <span>HS and LS coupling calculations</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CT RESULT -->
+
+        <div class="coupling-result-panel coupling-ct-result">
+
+            <div class="coupling-result-heading">
+                <h3>Cross Travel (CT) Coupling Results</h3>
+                <span>CT Coupling</span>
+            </div>
+
+            <div id="CT_Coupling_Result">
+
+                <div class="empty-result">
+                    <div class="empty-icon">∑</div>
+                    <p>CT results will appear here.</p>
+                    <span>CT coupling calculation</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ============================================== -->
+<!--          CT WHEEL CALCULATION TAB              -->
+<!-- ============================================== -->
+
+<div class="tab-page" id="tab-ct_wheel">
+
+    <section class="section-card">
+
+        <div class="section-heading">
+            <h2>07. Cross Travel Wheel Calculation</h2>
+            <span>Wheel Load & Dimensions</span>
+        </div>
+
+        <div class="sub-heading">Input Parameters</div>
+
+        <div class="input-grid">
+
+            <div class="input-group">
+                <label>Capacity of Hoist</label>
+                <div class="input-unit">
+                    <input type="number" id="CTW_Capacity" readonly>
+                    <span>kg</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Weight of Hoist</label>
+                <div class="input-unit">
+                    <input type="number" id="CTW_HoistWeight" value="2000" min="0" step="any">
+                    <span>kg</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Number of CT Wheels</label>
+                <div class="input-unit">
+                    <input type="number" id="CTW_NoWheels" value="4" min="1" step="1">
+                    <span>Nos.</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Face Width of CT Wheel (a)</label>
+                <div class="input-unit">
+                    <input type="number" id="CTW_FaceWidth" value="40" min="0" step="any">
+                    <span>mm</span>
+                </div>
+            </div>
+        </div>
+        <div class="calculate-area">
+            <button class="calculate-btn" onclick="calcCTWheel()">
+                CALCULATE
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- CT WHEEL RESULTS -->
+
+    <section class="section-card result-card">
+
+        <div class="section-heading">
+            <h2>CT Wheel Design Calculations</h2>
+            <span>Calculation Sheet</span>
+        </div>
+
+        <div id="CTWheel_Result">
+
+            <div class="empty-result">
+                <div class="empty-icon">∑</div>
+                <p>Enter CT Wheel parameters and click Calculate.</p>
+                <span>Cross Travel wheel results will appear here.</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>	
+</div>
+
+    <footer>
+        Electric Wire Rope Hoist Design Calculator
+    </footer>
+
+</div>
+
+<script src="hoist.js"></script>
+
+</body>
+</html>
