@@ -410,7 +410,7 @@ MH.M = MH.C + MH.W1;
 //===============================================
 
 // Gearbox Efficiency
-HP.Egb = Math.pow(0.96, MH.n);
+HP.Egb = Math.pow(0.95, MH.n);
 
 // Sheave Efficiency
 HP.Es = Math.pow(0.99, MH.m);
@@ -497,14 +497,14 @@ document.getElementById("resultContent").innerHTML = `
     <div class="calc-body">
 
         <div class="formula-box">
-            E = (0.96)<sup>n</sup> × (0.99)<sup>m</sup>
+            E = (0.95)<sup>n</sup> × (0.99)<sup>m</sup>
         </div>
 
         <div class="calc-row">
             <div class="calc-symbol">Egb</div>
             <div class="calc-equals">=</div>
             <div class="calc-expression">
-                (0.96)<sup>${MH.n}</sup>
+                (0.95)<sup>${MH.n}</sup>
             </div>
             <div class="calc-value">
                 ${HP.Egb.toFixed(4)}
@@ -747,7 +747,7 @@ CT.M = CT.C + CT.W2;
 //===============================================
 //          COMBINED EFFICIENCY
 //===============================================
-CP.Egb = Math.pow(0.96, CT.n);
+CP.Egb = Math.pow(0.95, CT.n);
 
 // Combined Efficiency
 CP.E = CP.Egb;
@@ -858,7 +858,7 @@ document.getElementById("ctResultContent").innerHTML = `
     <div class="calc-body">
 
         <div class="formula-box">
-            E = (0.96)<sup>n</sup>
+            E = (0.95)<sup>n</sup>
         </div>
 
         <div class="calc-row">
@@ -867,7 +867,7 @@ document.getElementById("ctResultContent").innerHTML = `
             <div class="calc-equals">=</div>
 
             <div class="calc-expression">
-                (0.96)<sup>${CT.n}</sup>
+                (0.95)<sup>${CT.n}</sup>
             </div>
 
             <div class="calc-value">
