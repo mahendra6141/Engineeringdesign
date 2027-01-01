@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Engineering Design</title>
+
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="sectionlibrary.css">
+    <link rel="stylesheet" href="combinedgeometry.css">
+    <link rel="stylesheet" href="sectionanalysis.css">
+<link rel="stylesheet" href="stressanalysis.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-icon">ED</div>
+            <div>
+                <h1>Engineering Design</h1>
+                <p>Mechanical Section Design Tools</p>
+            </div>
+        </div>
+
+        <div class="header-status">
+            <span class="status-dot"></span>
+            Design Workspace
+        </div>
+    </header>
+
+
+    <!-- MAIN MODULE NAVIGATION -->
+    <nav class="module-navigation">
+
+        <button class="module-tab active" data-module="design">
+            <span class="module-number">01</span>
+            <span><strong>Design Data</strong><small>Basic crane data</small></span>
+        </button>
+
+        <button class="module-tab" data-module="library">
+            <span class="module-number">02</span>
+            <span>
+                <strong>Section Library</strong>
+                <small>Individual Sections</small>
+            </span>
+        </button>
+
+        <button class="module-tab" data-module="geometry">
+            <span class="module-number">03</span>
+            <span>
+                <strong>Combined Geometry</strong>
+                <small>Built-up Sections</small>
+            </span>
+        </button>
+
+        <button class="module-tab" data-module="analysis">
+            <span class="module-number">04</span>
+            <span>
+                <strong>Section Analysis</strong>
+                <small>Section Properties</small>
+            </span>
+        </button>
+
+        <button class="module-tab" data-module="stress">
+            <span class="module-number">05</span>
+            <span><strong>Stress Analysis</strong><small>Girder and end carriage</small></span>
+        </button>
+
+    </nav>
+
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+
+        <!-- MODULE 01 -->
+        <section class="module-panel active" id="module-design">
+        <div class="page-heading">
+            <div><h2>Design Data</h2><p>Step 1: enter crane data. Then select sections, build the geometry and run the analysis. Enter 0 for loads that do not apply.</p></div>
+        </div>
+        <div id="designForm"></div>
+    </section>
+
+    <section class="module-panel" id="module-library">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Section Library</h2>
+                    <p>Select an individual steel section.</p>
+                </div>
+                <span class="module-tag">MODULE 01</span>
+            </div>
+
+            <div class="section-navigation">
+
+                <button class="section-tab active" data-section="beam">
+                    I-Beam
+                </button>
+
+                <button class="section-tab" data-section="channel">
+                    Channel
+                </button>
+
+                <button class="section-tab" data-section="angle">
+                    Angles
+                </button>
+
+            </div>
+
+            <div class="section-content">
+
+                
+<div class="section-panel active" id="section-beam">
+
+    <div class="library-layout">
+
+        <!-- LEFT: SECTION SELECTION -->
+        <div class="library-controls">
+
+            <h3>I-Beam Selection</h3>
+
+            <div class="form-group">
+                <label>Section Series</label>
+
+                <select id="beamSeries">
+    <option value="">Select Series</option>
+    <option value="MB">Medium Flange (MB)</option>
+    <option value="WB">Wide Flange (WB)</option>
+	<option value="NPB">Narrow Parrel Flange (NPB)</option>
+</select>
+            </div>
+
+            <div class="form-group">
+                <label>Designation</label>
+
+                <select id="beamDesignation" disabled>
+                    <option value="">Select Designation</option>
+                </select>
+            </div>
+
+            <div class="selected-section-info">
+                <h4>Selected Section</h4>
+                <p id="beamSelectedName">No section selected</p>
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT: SECTION DRAWING -->
+        <div class="library-drawing">
+
+            <h3>Section Drawing</h3>
+
+            <div class="drawing-area">
+
+                <svg id="beamDrawing"
+                     viewBox="0 0 400 350"
+                     width="100%"
+                     height="320">
+
+                    <text x="200"
+                          y="175"
+                          text-anchor="middle"
+                          fill="currentColor">
+                        Select a Beam
+                    </text>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SECTION PROPERTIES -->
+    <div class="beam-properties">
+
+        <h3>Section Properties</h3>
+
+        <div class="property-grid">
+
+            <div class="property-item">
+                <label>Weight</label>
+                <strong id="beamWeight">-</strong>
+                <small>kg/m</small>
+            </div>
+
+            <div class="property-item">
+                <label>Area</label>
+                <strong id="beamArea">-</strong>
+                <small>cm²</small>
+            </div>
+
+            <div class="property-item">
+                <label>Depth (D)</label>
+                <strong id="beamDepth">-</strong>
+                <small>mm</small>
+            </div>
+
+            <div class="property-item">
+                <label>Flange Width (B)</label>
+                <strong id="beamWidth">-</strong>
+                <small>mm</small>
+            </div>
+
+            <div class="property-item">
+                <label>Web Thickness (tw)</label>
+                <strong id="beamWeb">-</strong>
+                <small>mm</small>
+            </div>
+
+            <div class="property-item">
+                <label>Flange Thickness (tf)</label>
+                <strong id="beamFlange">-</strong>
+                <small>mm</small>
+            </div>
+
+            <div class="property-item">
+    <label>Moment of Inertia (Izz)</label>
+    <strong id="beamIzz">-</strong>
+    <small>cm⁴</small>
+</div>
+
+<div class="property-item">
+    <label>Section Modulus (Zzz)</label>
+    <strong id="beamZzz">-</strong>
+    <small>cm³</small>
+</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+                
+<div class="section-panel" id="section-channel">
+
+    <div class="library-layout">
+
+        <!-- LEFT: CHANNEL SELECTION -->
+        <div class="library-controls">
+
+            <h3>Channel Selection</h3>
+
+            <div class="form-group">
+                <label>Section Series</label>
+
+                <select id="channelSeries">
+                    <option value="MC">MC - Sloping Flange Channel</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Designation</label>
+
+                <select id="channelDesignation">
+                    <option value="">Select Designation</option>
+                </select>
+            </div>
+
+            <div class="selected-section-info">
+
+                <h4>Selected Section</h4>
+
+                <p id="channelSelectedName">
+                    No section selected
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT: CHANNEL DRAWING -->
+        <div class="library-drawing">
+
+            <h3>Section Drawing</h3>
+
+            <div class="drawing-area">
+
+                <svg id="channelDrawing"
+                     viewBox="0 0 400 350"
+                     width="100%"
+                     height="320">
+
+                    <text x="200"
+                          y="175"
+                          text-anchor="middle"
+                          fill="currentColor">
+                        Select a Channel
+                    </text>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHANNEL PROPERTIES -->
+    <div class="channel-properties">
+
+        <h3>Section Properties</h3>
+
+        <div class="property-grid">
+
+            <div class="property-item">
+                <label>Weight</label>
+                <strong id="channelWeight">-</strong>
+                <small>kg/m</small>
+            </div>
+
+            <div class="property-item">
+                <label>Area</label>
+                <strong id="channelArea">-</strong>
+                <small>cm²</small>
+            </div>
+
+            <div class="property-item">
+                <label>Depth (D)</label>
+                <strong id="channelDepth">-</strong>
+                <small>mm</small>
+            </div>
+
+            <div class="property-item">
+                <label>Flange Width (B)</label>
+                <strong id="channelWidth">-</strong>
+                <small>mm</small>
+            </div>
+
+            <div class="property-item">
+                <label>Web Thickness (tw)</label>
+                <strong id="channelWeb">-</strong>
+                <small>mm</small>
+            </div>
+
+            <div class="property-item">
+                <label>Flange Thickness (tf)</label>
+                <strong id="channelFlange">-</strong>
+                <small>mm</small>
+            </div>
+
+            <div class="property-item">
+                <label>Moment of Inertia (Izz)</label>
+                <strong id="channelIzz">-</strong>
+                <small>cm⁴</small>
+            </div>
+
+            <div class="property-item">
+                <label>Section Modulus (Zzz)</label>
+                <strong id="channelZzz">-</strong>
+                <small>cm³</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+                <div class="section-panel" id="section-angle">
+                    <div class="library-layout">
+
+    <div class="library-controls">
+
+        <h3>Equal Leg Angles</h3>
+        <p>IS 808 Table 9</p>
+
+        <label for="angleDesignation">Select Designation</label>
+        <select id="angleDesignation">
+            <option value="">Select Angle Section</option>
+        </select>
+
+        <h3 id="angleSelectedName">No Section Selected</h3>
+
+    </div>
+
+    <div class="library-drawing">
+        <svg id="angleDrawing"
+             viewBox="0 0 300 260"
+             width="100%"
+             height="260">
+        </svg>
+    </div>
+
+</div>
+
+<div class="property-grid">
+
+    <div class="property-card">
+        <span>Weight</span>
+        <strong id="angleWeight">-</strong>
+        <small>kg/m</small>
+    </div>
+
+    <div class="property-card">
+        <span>Area</span>
+        <strong id="angleArea">-</strong>
+        <small>cm²</small>
+    </div>
+
+    <div class="property-card">
+        <span>Leg A</span>
+        <strong id="angleLegA">-</strong>
+        <small>mm</small>
+    </div>
+
+    <div class="property-card">
+        <span>Leg B</span>
+        <strong id="angleLegB">-</strong>
+        <small>mm</small>
+    </div>
+
+    <div class="property-card">
+        <span>Thickness</span>
+        <strong id="angleThickness">-</strong>
+        <small>mm</small>
+    </div>
+
+    <div class="property-card">
+        <span>Ixx</span>
+        <strong id="angleIxx">-</strong>
+        <small>cm⁴</small>
+    </div>
+
+    <div class="property-card">
+        <span>Zxx</span>
+        <strong id="angleZxx">-</strong>
+        <small>cm³</small>
+    </div>
+
+</div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODULE 02 -->
+        <section class="module-panel" id="module-geometry">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Combined Geometry</h2>
+                    <p>Create built-up steel sections.</p>
+                </div>
+                <span class="module-tag">MODULE 02</span>
+            </div>
+
+            <div class="combination-grid">
+
+                <button class="combination-card" data-combination="beam-only">
+                    <strong>Beam Only</strong>
+                    <small>Single beam section</small>
+                </button>
+
+                <button class="combination-card" data-combination="beam-angles">
+                    <strong>Beam + Angles</strong>
+                    <small>Beam with angle sections</small>
+                </button>
+
+                <button class="combination-card" data-combination="beam-channel">
+                    <strong>Beam + Channel</strong>
+                    <small>Beam with channel sections</small>
+                </button>
+
+                <button class="combination-card" data-combination="beam-plates">
+                    <strong>Beam + Plates</strong>
+                    <small>Beam with additional plates</small>
+                </button>
+
+                <button class="combination-card" data-combination="beam-angles-plates">
+                    <strong>Beam + Angles + Plates</strong>
+                    <small>Multiple components</small>
+                </button>
+
+                <button class="combination-card" data-combination="box-girder">
+                    <strong>Box Girder</strong>
+                    <small>Fabricated box section</small>
+                </button>
+
+            <button class="combination-card" data-combination="end-carriage">
+                <strong>End Carriage</strong>
+                <small>Twin channels with plates</small>
+            </button>
+
+                <button class="combination-card" data-combination="custom">
+                    <strong>Custom Combination</strong>
+                    <small>Build your own geometry</small>
+                </button>
+
+            </div>
+
+            
+<div class="geometry-workspace" id="geometryWorkspace" hidden>
+
+    <!-- WORKSPACE HEADER -->
+    <div class="geometry-header">
+
+        <div>
+            <h3 id="combinationTitle">Combination Designer</h3>
+            <p id="combinationDescription">
+                Select a combination to start designing.
+            </p>
+        </div>
+
+        <button type="button" class="back-button" id="changeCombination">&larr; Change Combination</button>
+
+    </div>
+
+
+    <!-- GEOMETRY CONTROLLER -->
+    <div class="geometry-controller">
+
+        <div class="controller-heading">
+            <h3>Geometry Controller</h3>
+            <span>Component Arrangement</span>
+        </div>
+
+        <!-- Har combination apne inputs yahan banata hai -->
+        <div class="geometry-input-grid" id="dynamicGeometryControls"></div>
+
+
+        <!-- GEOMETRY OPTIONS -->
+        <div class="geometry-options">
+
+            <label class="geometry-option">
+                <input type="checkbox" id="combinedAutoUpdate" checked>
+                Auto Update
+            </label>
+
+            <div class="geometry-actions">
+
+                <button type="button" id="updateGeometry">
+                    Update Geometry
+                </button>
+
+                <button type="button" id="resetGeometry">
+                    Reset
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DRAWING WORKSPACE -->
+    <div class="combined-layout">
+
+        <!-- DRAWING -->
+        <div class="combined-drawing-panel">
+
+            <div class="drawing-header">
+
+                <h3>Combined Section Drawing</h3>
+
+                <div class="zoom-controls">
+
+                    <button type="button" id="zoomOut">−</button>
+
+                    <span id="zoomValue">100%</span>
+
+                    <button type="button" id="zoomIn">+</button>
+
+                    <button type="button" id="zoomReset">
+                        Reset Zoom
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="combined-drawing-area">
+
+                <svg id="combinedDrawing"
+                     viewBox="0 0 600 450"
+                     width="100%"
+                     height="420">
+
+                    <text x="300"
+                          y="225"
+                          text-anchor="middle"
+                          fill="currentColor">
+
+                        Select a Combination
+
+                    </text>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPONENT PROPERTIES -->
+        <div class="combined-properties-panel">
+
+            <h3>Component Details</h3>
+
+            <div id="combinedComponentDetails">
+
+                <p>No component selected.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- GEOMETRY STATUS -->
+    <div class="geometry-status" id="geometryStatus">
+
+        Select a combination to begin.
+
+    </div>
+
+</div>
+
+
+        </section>
+
+
+        <!-- MODULE 03 -->
+        <section class="module-panel" id="module-analysis">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Section Analysis</h2>
+                    <p>Geometrical properties of sections.</p>
+                </div>
+                <span class="module-tag">MODULE 03</span>
+            </div>
+
+            <div id="analysisResults"></div>
+
+        </section>
+
+    <section class="module-panel" id="module-stress">
+        <div class="page-heading">
+            <div><h2>Stress Analysis</h2><p>IS 807 / IS 800 working stress checks</p></div>
+            <button type="button" class="section-tab" id="stressPrint">Print / Save PDF</button>
+        </div>
+        <div class="section-navigation">
+            <button type="button" class="section-tab active" data-stress="girder">Main Girder Analysis</button>
+            <button type="button" class="section-tab" data-stress="end">End Carriage Analysis</button>
+        </div>
+        <div id="stressForm"></div>
+        <div id="stressOutput"></div>
+    </section>
+
+    </main>
+
+
+    <footer class="app-footer">
+        Engineering Design | Mechanical Engineering Tools
+    </footer>
+
+</div>
+
+<script src="profiles.js"></script>
+<script src="tabmanager.js"></script>
+<script src="main.js"></script>
+<script src="beam.js"></script>
+<script src="channel.js"></script>
+<script src="angle.js"></script>
+<script src="sectioncalc.js"></script>
+<script src="viewer.js"></script>
+<script src="combinedgeometry.js"></script>
+<script src="plates.js"></script>
+<script src="beamonly.js"></script>
+<script src="beamangle.js"></script>
+<script src="beamchannel.js"></script>
+<script src="beamplate.js"></script>
+<script src="beamangleplate.js"></script>
+<script src="boxgirder.js"></script>
+<script src="custom.js"></script>
+<script src="endcarriage.js"></script>
+<script src="sectionanalysis.js"></script>
+<script src="stressdata.js"></script>
+<script src="stresscalc.js"></script>
+<script src="stressanalysis.js"></script>
+
+</body>
+</html>
