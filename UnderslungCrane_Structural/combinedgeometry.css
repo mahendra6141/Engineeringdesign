@@ -1,0 +1,313 @@
+
+.combination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.combination-card {
+    min-height: 85px;
+    padding: 16px;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+    color: var(--text);
+}
+
+.combination-card:hover,
+.combination-card.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.combination-card strong,
+.combination-card small {
+    display: block;
+}
+
+.combination-card strong {
+    font-size: 13px;
+}
+
+.combination-card small {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.geometry-workspace {
+    min-height: 180px;
+}
+
+@media (max-width: 800px) {
+    .combination-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .combination-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   COMBINED GEOMETRY WORKSPACE
+===================================== */
+
+.geometry-workspace {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.geometry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.geometry-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.geometry-header p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.geometry-controller {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--background, #f8fafc);
+    margin-bottom: 18px;
+}
+
+.controller-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.controller-heading h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.controller-heading span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.geometry-input-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.geometry-input-grid select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    color: var(--text);
+}
+
+.geometry-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.geometry-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.geometry-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.geometry-actions button,
+.zoom-controls button {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.geometry-actions button:first-child {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.geometry-actions button:hover,
+.zoom-controls button:hover {
+    border-color: var(--primary);
+}
+
+/* DRAWING LAYOUT */
+
+.combined-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+    gap: 18px;
+}
+
+.combined-drawing-panel,
+.combined-properties-panel {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    background: white;
+    min-width: 0;
+}
+
+.drawing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.drawing-header h3,
+.combined-properties-panel h3 {
+    font-size: 15px;
+    margin: 0;
+}
+
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.zoom-controls button {
+    padding: 5px 10px;
+}
+
+.zoom-controls span {
+    font-size: 12px;
+    min-width: 45px;
+    text-align: center;
+}
+
+.combined-drawing-area {
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #fafbfc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+#combinedDrawing {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.combined-properties-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#combinedComponentDetails {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.8;
+}
+
+.component-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.component-detail span {
+    color: var(--muted);
+}
+
+.component-detail strong {
+    text-align: right;
+}
+
+.geometry-status {
+    margin-top: 15px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    background: var(--background, #f8fafc);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .combined-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .geometry-input-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .geometry-input-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .geometry-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .geometry-options {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+/* Dynamic controls */
+.geometry-input-grid input,
+.geometry-input-grid select { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; }
+.geometry-input-grid label { display: block; font-size: 12px; margin-bottom: 6px; }
+.geometry-input-grid small { color: var(--muted); font-size: 11px; }
+
+#combinedDrawing { cursor: grab; touch-action: none; user-select: none; }
+#combinedDrawing:active { cursor: grabbing; }
+.back-button { padding: 9px 14px; border: 1px solid var(--primary); border-radius: 6px; background: white; color: var(--primary); }
+
+.member-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-weight: bold; font-size: 13px; }
+.member-bar select { padding: 9px 14px; border: 2px solid var(--primary); border-radius: 6px; min-width: 200px; }
